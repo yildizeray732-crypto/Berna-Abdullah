@@ -4,101 +4,186 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Berna & Abdullah | 3 Temmuz Düğün Hatıra Defteri</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #FAF6F0;
-            --card-bg: #FFFFFF;
-            --primary: #8C6D46;
-            --primary-dark: #6E5332;
-            --text-main: #2C251D;
-            --text-muted: #5C5042;
-            --border: #E2D6C5;
-            --record-red: #C93B3B;
+            --bg-dark: #050507;
+            --bg-charcoal: #0C0C10;
+            --card-bg: #111116;
+            --input-bg: #08080B;
+            --gold: #DFB755;
+            --gold-bright: #FCE79C;
+            --gold-deep: #A67C1E;
+            --text-main: #FAF8F5;
+            --text-muted: #D1CBC0;
+            --border-gold: rgba(223, 183, 85, 0.42);
+            --record-red: #E11D48;
         }
         * {
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
         }
         body {
-            background-color: var(--bg-color);
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 20% 8%, rgba(223, 183, 85, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 80% 25%, rgba(252, 231, 156, 0.08) 0%, transparent 35%),
+                radial-gradient(circle at 50% 85%, rgba(223, 183, 85, 0.10) 0%, transparent 50%),
+                radial-gradient(rgba(223, 183, 85, 0.16) 1px, transparent 1px),
+                linear-gradient(180deg, #040406 0%, #0A0A0E 50%, #040406 100%);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 38px 38px, 100% 100%;
             color: var(--text-main);
             margin: 0;
-            padding: 16px;
+            padding: 20px 14px 48px;
             display: flex;
             flex-direction: column;
             align-items: center;
+            min-height: 100vh;
         }
         .container {
             width: 100%;
-            max-width: 560px;
+            max-width: 580px;
         }
         header {
             text-align: center;
-            padding: 16px 10px 22px;
-            border-bottom: 2px solid var(--border);
-            margin-bottom: 20px;
+            padding: 28px 18px 30px;
+            border: 1.5px solid var(--border-gold);
+            border-radius: 24px;
+            background: linear-gradient(160deg, #14141A 0%, #09090D 100%);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85), inset 0 0 28px rgba(223, 183, 85, 0.08);
+            margin-bottom: 26px;
+            position: relative;
+        }
+        header::after {
+            content: "";
+            position: absolute;
+            inset: 7px;
+            border: 1px solid rgba(223, 183, 85, 0.22);
+            border-radius: 18px;
+            pointer-events: none;
+        }
+        .top-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 2;
         }
         .slideshow-trigger {
-            background: #EFE7DC;
-            border: 2px solid var(--primary);
-            color: var(--primary-dark);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 15px;
-            font-weight: bold;
+            background: rgba(223, 183, 85, 0.12);
+            border: 1.5px solid var(--gold);
+            color: var(--gold-bright);
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
             cursor: pointer;
-            margin-bottom: 14px;
-            display: inline-block;
+            letter-spacing: 0.4px;
+            transition: all 0.2s ease;
+        }
+        .slideshow-trigger:hover {
+            background: var(--gold);
+            color: #050507;
         }
         .couple-names {
-            font-size: 29px;
-            color: var(--primary);
-            margin: 0 0 6px 0;
-            line-height: 1.25;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--gold-bright);
+            margin: 0 0 12px 0;
+            line-height: 1.15;
+            text-shadow: 0 2px 16px rgba(223, 183, 85, 0.35);
+            position: relative;
+            z-index: 2;
+        }
+        .venue-info-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 2;
         }
         .venue-badge {
             display: inline-block;
-            background-color: #EFE7DC;
-            color: var(--primary-dark);
-            font-size: 17px;
-            font-weight: bold;
-            padding: 6px 16px;
-            border-radius: 12px;
-            margin-bottom: 12px;
+            background: rgba(223, 183, 85, 0.14);
+            border: 1px solid rgba(223, 183, 85, 0.45);
+            color: var(--gold-bright);
+            font-size: 16px;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 30px;
         }
-        .subtitle {
-            font-size: 19px;
+        .gps-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #F3D479 0%, #D4AF37 50%, #AA801D 100%);
+            color: #050507;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 800;
+            padding: 12px 24px;
+            border-radius: 30px;
+            box-shadow: 0 4px 18px rgba(223, 183, 85, 0.4);
+            transition: transform 0.2s ease;
+        }
+        .gps-btn:active {
+            transform: scale(0.97);
+        }
+        .venue-address-text {
+            font-size: 14px;
             color: var(--text-muted);
             margin: 0;
-            line-height: 1.45;
+        }
+        .subtitle {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin: 10px 0 0 0;
+            line-height: 1.55;
+            position: relative;
+            z-index: 2;
         }
         .card {
-            background: var(--card-bg);
-            border: 2px solid var(--border);
-            border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 24px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            background: linear-gradient(180deg, #131319 0%, #0D0D12 100%);
+            border: 1.5px solid var(--border-gold);
+            border-radius: 22px;
+            padding: 24px 20px;
+            margin-bottom: 28px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8);
         }
         label.step-label {
             display: block;
-            font-size: 20px;
-            font-weight: bold;
+            font-size: 19px;
+            font-weight: 700;
             margin-bottom: 10px;
-            color: var(--text-main);
+            color: var(--gold-bright);
+            letter-spacing: 0.2px;
         }
         input[type="text"], textarea {
             width: 100%;
             padding: 16px;
-            font-size: 19px;
-            border: 2px solid #C8B8A2;
-            border-radius: 12px;
+            font-size: 18px;
+            color: #FFFFFF;
+            border: 1.5px solid rgba(223, 183, 85, 0.38);
+            border-radius: 14px;
             margin-bottom: 22px;
-            background-color: #FFFDFB;
+            background-color: var(--input-bg);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        input[type="text"]::placeholder, textarea::placeholder {
+            color: #8A857C;
         }
         input[type="text"]:focus, textarea:focus {
             outline: none;
-            border-color: var(--primary);
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 0 3px rgba(223, 183, 85, 0.22);
         }
         .big-action-btn {
             display: flex;
@@ -106,16 +191,21 @@
             justify-content: center;
             gap: 12px;
             width: 100%;
-            padding: 20px;
-            background-color: #EFE7DC;
-            border: 3px dashed var(--primary);
-            border-radius: 14px;
-            font-size: 21px;
-            font-weight: bold;
-            color: var(--primary-dark);
+            padding: 19px;
+            background: linear-gradient(145deg, rgba(223, 183, 85, 0.16), rgba(223, 183, 85, 0.05));
+            border: 2px dashed var(--gold);
+            border-radius: 16px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gold-bright);
             cursor: pointer;
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
+            transition: all 0.2s ease;
+        }
+        .big-action-btn:active {
+            transform: scale(0.98);
+            background: rgba(223, 183, 85, 0.25);
         }
         .record-btn {
             display: flex;
@@ -123,126 +213,166 @@
             justify-content: center;
             gap: 10px;
             width: 100%;
-            padding: 20px;
-            background-color: #FDF2F2;
-            border: 3px solid var(--record-red);
-            border-radius: 14px;
-            font-size: 21px;
-            font-weight: bold;
-            color: var(--record-red);
+            padding: 19px;
+            background: rgba(225, 29, 72, 0.14);
+            border: 2px solid #FB7185;
+            border-radius: 16px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #FDA4AF;
             cursor: pointer;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
+            transition: all 0.2s ease;
         }
         .record-btn.recording {
-            background-color: var(--record-red);
+            background: var(--record-red);
+            border-color: #FFFFFF;
             color: white;
             animation: pulse 1.2s infinite;
         }
         @keyframes pulse {
             0% { opacity: 1; }
-            50% { opacity: 0.7; }
+            50% { opacity: 0.72; }
             100% { opacity: 1; }
         }
         #fileInput { display: none; }
         #previewContainer, #audioPreviewContainer {
             display: none;
             text-align: center;
-            margin-bottom: 20px;
-            background: #FAF6F0;
-            padding: 12px;
-            border-radius: 12px;
+            margin-bottom: 22px;
+            background: #08080B;
+            border: 1px solid var(--border-gold);
+            padding: 14px;
+            border-radius: 14px;
+            color: var(--gold-bright);
         }
         #previewImage {
             max-width: 100%;
-            max-height: 280px;
-            border-radius: 10px;
+            max-height: 290px;
+            border-radius: 12px;
+            border: 1px solid rgba(223, 183, 85, 0.35);
         }
         audio {
             width: 100%;
-            margin-top: 8px;
+            margin-top: 10px;
+            border-radius: 30px;
         }
         .quick-wishes {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
         .wish-chip {
-            background-color: #F3ECE2;
-            border: 1px solid #C8B8A2;
-            color: var(--text-main);
+            background-color: rgba(223, 183, 85, 0.12);
+            border: 1px solid rgba(223, 183, 85, 0.45);
+            color: var(--gold-bright);
             padding: 10px 14px;
-            border-radius: 20px;
-            font-size: 16px;
+            border-radius: 24px;
+            font-size: 15px;
+            font-weight: 500;
             cursor: pointer;
+            transition: all 0.2s ease;
         }
         .wish-chip:active {
-            background-color: var(--primary);
-            color: white;
+            background-color: var(--gold);
+            color: #050507;
         }
         .submit-btn {
             width: 100%;
-            padding: 22px;
-            background-color: var(--primary);
-            color: white;
+            padding: 21px;
+            background: linear-gradient(135deg, #F5D77F 0%, #D4AF37 50%, #A67C1E 100%);
+            color: #050507;
             border: none;
-            border-radius: 14px;
-            font-size: 22px;
-            font-weight: bold;
+            border-radius: 16px;
+            font-size: 21px;
+            font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 4px 10px rgba(140, 109, 70, 0.3);
+            letter-spacing: 0.4px;
+            box-shadow: 0 6px 24px rgba(223, 183, 85, 0.4);
+            transition: transform 0.15s ease;
+        }
+        .submit-btn:active {
+            transform: scale(0.98);
         }
         .submit-btn:disabled {
-            background-color: #A89882;
+            background: #3F3F46;
+            color: #A1A1AA;
+            box-shadow: none;
             cursor: not-allowed;
         }
         .success-msg {
             display: none;
-            background-color: #E6F4EA;
-            color: #1E4620;
-            border: 2px solid #A8DAB5;
+            background: linear-gradient(135deg, #065F46, #047857);
+            color: #ECFDF5;
+            border: 1.5px solid #34D399;
             padding: 18px;
-            border-radius: 12px;
-            font-size: 20px;
-            font-weight: bold;
+            border-radius: 14px;
+            font-size: 19px;
+            font-weight: 700;
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 18px rgba(6, 95, 70, 0.5);
+        }
+        .gallery-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 18px;
         }
         .gallery-title {
-            font-size: 24px;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 32px;
+            font-weight: 700;
             text-align: center;
-            color: var(--primary);
-            margin-bottom: 16px;
+            color: var(--gold-bright);
+            margin: 0;
+        }
+        .memory-count-badge {
+            background: rgba(223, 183, 85, 0.16);
+            border: 1px solid var(--gold);
+            color: var(--gold-bright);
+            font-size: 14px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
         }
         .memory-item {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 18px;
-            margin-bottom: 16px;
+            background: linear-gradient(180deg, #131319 0%, #0D0D12 100%);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
         }
         .memory-author {
             font-size: 20px;
-            font-weight: bold;
-            color: var(--primary);
+            font-weight: 700;
+            color: var(--gold-bright);
             margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
         .memory-text {
-            font-size: 19px;
-            line-height: 1.5;
+            font-size: 18px;
+            color: #FAF8F5;
+            line-height: 1.55;
             margin-bottom: 12px;
         }
         .memory-img {
             width: 100%;
-            border-radius: 10px;
+            border-radius: 12px;
             margin-top: 8px;
+            border: 1px solid rgba(223, 183, 85, 0.3);
         }
         #slideshowOverlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: #1A1612;
-            color: #FAF6F0;
+            background: radial-gradient(circle at center, #14141A 0%, #030305 100%);
+            color: #FAF8F5;
             z-index: 9999;
             flex-direction: column;
             align-items: center;
@@ -255,40 +385,45 @@
             top: 24px;
             left: 28px;
             text-align: left;
-            color: #D4B483;
-            font-size: 20px;
-            font-weight: bold;
+            color: var(--gold-bright);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 24px;
+            font-weight: 700;
         }
         .close-slide-btn {
             position: absolute;
             top: 20px;
             right: 20px;
-            background: rgba(255,255,255,0.15);
-            color: white;
-            border: none;
+            background: rgba(223, 183, 85, 0.16);
+            border: 1px solid var(--gold);
+            color: var(--gold-bright);
             padding: 12px 20px;
-            border-radius: 10px;
-            font-size: 18px;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 700;
             cursor: pointer;
         }
         #slideImage {
             max-height: 55vh;
             max-width: 85vw;
-            border-radius: 16px;
+            border-radius: 18px;
+            border: 2px solid var(--gold);
             margin-bottom: 24px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.85);
             display: none;
         }
         #slideText {
             font-size: 32px;
-            max-width: 800px;
-            line-height: 1.4;
+            max-width: 820px;
+            line-height: 1.45;
             margin-bottom: 16px;
+            color: #FFFFFF;
         }
         #slideAuthor {
-            font-size: 24px;
-            color: #D4B483;
-            font-weight: bold;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 28px;
+            color: var(--gold-bright);
+            font-weight: 700;
         }
     </style>
 </head>
@@ -296,9 +431,19 @@
 
 <div class="container">
     <header>
-        <button class="slideshow-trigger" onclick="startSlideshow()">📺 Riva Garden Salon Ekranı (Slayt)</button>
+        <div class="top-actions">
+            <button class="slideshow-trigger" onclick="startSlideshow()">📺 Riva Garden Salon Ekranı (Slayt)</button>
+        </div>
         <h1 class="couple-names">💍 Berna Sekban Çelebi<br>&amp; Abdullah Çelebi</h1>
-        <div class="venue-badge">📅 3 Temmuz • 📍 Riva Garden</div>
+        
+        <div class="venue-info-box">
+            <div class="venue-badge">📅 3 Temmuz • 📍 Riva Garden (Aziziye / Erzurum)</div>
+            <a class="gps-btn" href="https://www.google.com/maps/search/?api=1&query=Riva+Garden+Yar%C4%B1mca+Prof.+Dr.+%C4%B0hsan+Do%C4%9Framac%C4%B1+Blv.+25700+Aziziye+Erzurum" target="_blank" rel="noopener noreferrer">
+                🧭 Salona Yol Tarifi Al (GPS Aç)
+            </a>
+            <p class="venue-address-text">Yarımca, Prof. Dr. İhsan Doğramacı Blv., 25700 Aziziye / Erzurum</p>
+        </div>
+
         <p class="subtitle">Düğünümüze hoş geldiniz! Bizimle çekildiğiniz fotoğrafları, sesli dualarınızı veya güzel dileklerinizi buradan bırakabilirsiniz.</p>
     </header>
 
@@ -312,7 +457,7 @@
 
         <label class="step-label">2. Fotoğraf Ekleyin (İsteğe Bağlı):</label>
         <label for="fileInput" class="big-action-btn">
-            📸 Fotoğraf Çek veya Seç
+            📸 Fotoğraf Çek veya Galeriden Seç
         </label>
         <input type="file" id="fileInput" accept="image/*">
 
@@ -338,10 +483,13 @@
         </div>
         <textarea id="guestNote" rows="3" placeholder="Güzel dileklerinizi buraya yazabilirsiniz..."></textarea>
 
-        <button type="button" id="submitBtn" class="submit-btn" onclick="saveMemory()">✨ Hatırayı Gönder</button>
+        <button id="submitBtn" class="submit-btn" onclick="saveMemory()">✨ Hatırayı Gönder</button>
     </div>
 
-    <h2 class="gallery-title">📖 Bırakılan Anılar</h2>
+    <div class="gallery-header">
+        <h2 class="gallery-title">📖 Bırakılan Anılar</h2>
+        <span id="memoryCount" class="memory-count-badge">1 Anı</span>
+    </div>
     <div id="memoriesList">Yükleniyor...</div>
 </div>
 
@@ -361,11 +509,13 @@
     let mediaRecorder;
     let audioChunks = [];
     let isRecording = false;
+    let recordSeconds = 0;
+    let recordTimerInterval;
     let slideInterval;
 
     const defaultMemory = {
         author: "Berna Sekban Çelebi & Abdullah Çelebi",
-        text: "3 Temmuz'da Riva Garden'da gerçekleştirdiğimiz bu en mutlu günümüzde yanımızda olduğunuz için hepinize sonsuz teşekkürler!",
+        text: "3 Temmuz'da Erzurum Riva Garden'da gerçekleştirdiğimiz bu en mutlu günümüzde yanımızda olduğunuz için hepinize sonsuz teşekkürler!",
         image: "",
         audio: ""
     };
@@ -408,6 +558,12 @@
         reader.readAsDataURL(file);
     });
 
+    function formatTime(sec) {
+        const mins = Math.floor(sec / 60).toString().padStart(2, '0');
+        const secs = (sec % 60).toString().padStart(2, '0');
+        return mins + ":" + secs;
+    }
+
     async function toggleRecording() {
         const btn = document.getElementById('recordBtn');
         if (!isRecording) {
@@ -419,6 +575,7 @@
                     audioChunks.push(event.data);
                 };
                 mediaRecorder.onstop = function() {
+                    clearInterval(recordTimerInterval);
                     const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
                     const reader = new FileReader();
                     reader.onloadend = function() {
@@ -431,14 +588,20 @@
                 };
                 mediaRecorder.start();
                 isRecording = true;
+                recordSeconds = 0;
                 btn.classList.add('recording');
-                btn.innerHTML = "⏹️ Kaydı Bitirmek İçin Dokunun...";
+                btn.innerHTML = "⏹️ Kayıt Yapılıyor (00:00) - Bitir";
+                recordTimerInterval = setInterval(function() {
+                    recordSeconds++;
+                    btn.innerHTML = "⏹️ Kayıt Yapılıyor (" + formatTime(recordSeconds) + ") - Bitir";
+                }, 1000);
             } catch (err) {
                 alert("Mikrofon izni verilmedi veya tarayıcı desteklemiyor.");
             }
         } else {
             mediaRecorder.stop();
             isRecording = false;
+            clearInterval(recordTimerInterval);
             btn.classList.remove('recording');
             btn.innerHTML = "🎤 Yeniden Ses Kaydet";
         }
@@ -519,7 +682,9 @@
 
     function renderMemories() {
         const list = document.getElementById('memoriesList');
+        const countBadge = document.getElementById('memoryCount');
         list.innerHTML = "";
+        countBadge.textContent = memoriesData.length + " Anı";
 
         memoriesData.forEach(function(item) {
             const itemDiv = document.createElement('div');
@@ -527,7 +692,7 @@
 
             const authorDiv = document.createElement('div');
             authorDiv.className = 'memory-author';
-            authorDiv.textContent = item.author;
+            authorDiv.textContent = "✨ " + item.author;
             itemDiv.appendChild(authorDiv);
 
             if (item.text) {
