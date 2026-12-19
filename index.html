@@ -6,13 +6,13 @@
     <title>Our Wedding Memories | Berna & Abdullah • Riva & Garden</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-twilight: #182342;
             --bg-sunset: #3B2846;
-            --card-bg: rgba(252, 244, 234, 0.90);
-            --card-bg-alt: rgba(246, 232, 216, 0.92);
+            --card-bg: rgba(252, 244, 234, 0.92);
+            --card-bg-alt: rgba(246, 232, 216, 0.94);
             --input-bg: #FFFFFF;
             --brown-dark: #3B2216;
             --brown-primary: #8C5230;
@@ -45,8 +45,6 @@
             position: relative;
             overflow-x: hidden;
         }
-
-        /* Üst Kısım Romantik Tül Drape ve Peri Işıkları Dekoru */
         .fairy-lights-canopy {
             width: 100%;
             max-width: 960px;
@@ -65,13 +63,10 @@
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.45; transform: scale(0.85); }
         }
-        .bulb {
-            animation: twinkle 2.8s infinite ease-in-out;
-        }
+        .bulb { animation: twinkle 2.8s infinite ease-in-out; }
         .bulb:nth-child(2n) { animation-delay: 0.9s; }
         .bulb:nth-child(3n) { animation-delay: 1.7s; }
 
-        /* Uçuşan Altın Işık Parçacıkları */
         .fireflies {
             position: fixed;
             inset: 0;
@@ -83,13 +78,9 @@
                 radial-gradient(2px 2px at 74% 18%, #FFF0C2 50%, transparent 100%),
                 radial-gradient(3px 3px at 86% 52%, #FFD27D 50%, transparent 100%),
                 radial-gradient(2px 2px at 42% 82%, #FFE59E 50%, transparent 100%),
-                radial-gradient(2.5px 2.5px at 64% 38%, #FFF0C2 50%, transparent 100%),
-                radial-gradient(2px 2px at 18% 88%, #FFD27D 50%, transparent 100%),
-                radial-gradient(2px 2px at 91% 78%, #FFE59E 50%, transparent 100%);
+                radial-gradient(2.5px 2.5px at 64% 38%, #FFF0C2 50%, transparent 100%);
             opacity: 0.75;
         }
-
-        /* Alt Kısım Kır Bahçesi Çiçek Silüeti */
         .garden-footer-decor {
             position: fixed;
             bottom: 0;
@@ -100,7 +91,6 @@
             z-index: 0;
             opacity: 0.85;
         }
-
         .container {
             width: 100%;
             max-width: 820px;
@@ -111,7 +101,7 @@
             text-align: center;
             padding: 28px 18px 28px;
             margin-bottom: 22px;
-            background: linear-gradient(180deg, rgba(255, 248, 240, 0.93) 0%, rgba(246, 232, 215, 0.91) 100%);
+            background: linear-gradient(180deg, rgba(255, 248, 240, 0.94) 0%, rgba(246, 232, 215, 0.92) 100%);
             backdrop-filter: blur(10px);
             border: 1.5px solid var(--border-rich);
             border-radius: 24px;
@@ -122,7 +112,6 @@
             display: inline-block;
             font-size: 22px;
             margin-bottom: 4px;
-            filter: drop-shadow(0 2px 4px rgba(140, 82, 48, 0.2));
         }
         .top-tagline {
             font-size: 12.5px;
@@ -182,10 +171,6 @@
             padding: 12px 24px;
             border-radius: 30px;
             box-shadow: 0 5px 15px rgba(56, 33, 21, 0.25);
-            transition: transform 0.15s ease, box-shadow 0.2s ease;
-        }
-        .gps-btn:active {
-            transform: scale(0.98);
         }
         .gps-address {
             font-size: 13.5px;
@@ -210,12 +195,10 @@
             font-weight: 600;
             text-decoration: none;
             box-shadow: 0 2px 6px rgba(56, 33, 21, 0.08);
-            transition: all 0.2s ease;
         }
         .nav-pill:hover {
             background: var(--brown-primary);
             color: #FFFFFF;
-            border-color: var(--brown-primary);
         }
         .grid-2col {
             display: grid;
@@ -224,12 +207,8 @@
             margin-bottom: 18px;
         }
         @media (max-width: 680px) {
-            .grid-2col {
-                grid-template-columns: 1fr;
-            }
-            h1.main-title {
-                font-size: 40px;
-            }
+            .grid-2col { grid-template-columns: 1fr; }
+            h1.main-title { font-size: 40px; }
         }
         .card {
             background: var(--card-bg);
@@ -243,9 +222,7 @@
         .card.alt-tone {
             background: var(--card-bg-alt);
         }
-        .grid-2col .card {
-            margin-bottom: 0;
-        }
+        .grid-2col .card { margin-bottom: 0; }
         .section-title {
             display: flex;
             align-items: center;
@@ -271,7 +248,6 @@
             font-size: 13.5px;
             font-weight: 700;
             flex-shrink: 0;
-            box-shadow: 0 2px 6px rgba(56, 33, 21, 0.25);
         }
         .section-desc {
             font-size: 14px;
@@ -297,10 +273,6 @@
             border: 1.5px solid #C59B76;
             border-radius: 12px;
             margin-bottom: 12px;
-            transition: border-color 0.2s ease;
-        }
-        input[type="text"]::placeholder, textarea::placeholder {
-            color: #8E705C;
         }
         input[type="text"]:focus, textarea:focus {
             outline: none;
@@ -330,23 +302,9 @@
             font-size: 13px;
         }
         #photoInput { display: none; }
-        #photoPreviewBox {
-            display: none;
-            margin-top: 12px;
-            text-align: center;
-        }
-        #photoPreview {
-            max-width: 100%;
-            max-height: 240px;
-            border-radius: 10px;
-            border: 1.5px solid var(--border-rich);
-        }
-        .audio-row {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+        #photoPreviewBox { display: none; margin-top: 12px; text-align: center; }
+        #photoPreview { max-width: 100%; max-height: 240px; border-radius: 10px; border: 1.5px solid var(--border-rich); }
+        .audio-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
         .rec-btn {
             padding: 11px 20px;
             border-radius: 24px;
@@ -359,11 +317,8 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            box-shadow: 0 3px 10px rgba(56, 33, 21, 0.2);
         }
-        .rec-btn.recording {
-            background: var(--accent-rose);
-        }
+        .rec-btn.recording { background: var(--accent-rose); }
         .secondary-btn {
             background: var(--brown-primary);
             border: none;
@@ -375,15 +330,7 @@
             cursor: pointer;
             width: 100%;
         }
-        .secondary-btn:hover {
-            background: var(--brown-hover);
-        }
-        .song-list {
-            margin-top: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
+        .song-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
         .song-item {
             background: #FFFFFF;
             border: 1px solid var(--border-rich);
@@ -392,34 +339,46 @@
             font-size: 13.5px;
             color: var(--brown-dark);
         }
-        .char-counter {
-            text-align: right;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-top: -8px;
+        .char-counter { text-align: right; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-top: -8px; }
+
+        /* 6. Eğlenceli Puanlı Quiz & Boşluk Doldurma Stilleri */
+        .quiz-item {
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid var(--border-rich);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
         }
-        .poll-group {
-            margin-bottom: 16px;
-        }
-        .poll-question {
+        .quiz-q {
             font-size: 15.5px;
             font-weight: 700;
-            margin-bottom: 8px;
             color: var(--brown-dark);
-        }
-        .poll-options {
+            margin-bottom: 10px;
             display: flex;
+            justify-content: space-between;
+            align-items: center;
             gap: 8px;
-            flex-wrap: wrap;
         }
-        .poll-opt {
-            flex: 1;
-            min-width: 100px;
-            padding: 11px 12px;
+        .pts-tag {
+            background: #F4E6D4;
+            color: var(--brown-primary);
+            font-size: 12px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 20px;
+            border: 1px solid var(--border-rich);
+            white-space: nowrap;
+        }
+        .quiz-opts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 8px;
+        }
+        .quiz-opt {
+            padding: 10px 12px;
             background: #FFFFFF;
             border: 1.5px solid var(--border-rich);
-            border-radius: 12px;
+            border-radius: 11px;
             color: var(--brown-dark);
             font-size: 14px;
             font-weight: 600;
@@ -427,39 +386,36 @@
             text-align: center;
             transition: all 0.15s ease;
         }
-        .poll-opt.selected {
+        .quiz-opt:hover { background: #FFF8F0; }
+        .quiz-opt.selected {
             background: var(--brown-primary);
             color: #FFFFFF;
             border-color: var(--brown-primary);
-            font-weight: 700;
+            box-shadow: 0 3px 8px rgba(140, 82, 48, 0.25);
         }
-        .extra-q-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-        .extra-chip {
+        .quiz-fill-input {
+            margin-bottom: 0 !important;
             background: #FFFFFF;
-            border: 1.5px solid var(--border-rich);
-            color: var(--brown-dark);
-            padding: 8px 13px;
-            border-radius: 20px;
-            font-size: 13.5px;
-            font-weight: 600;
-            cursor: pointer;
+            border: 1.5px dashed var(--brown-primary) !important;
         }
-        .extra-chip.active {
-            background: var(--brown-primary);
-            color: #FFFFFF;
-            border-color: var(--brown-primary);
-            font-weight: 700;
+        .quiz-fill-input:focus {
+            border-style: solid !important;
         }
-        .capsule-options {
+        .live-score-banner {
+            background: linear-gradient(135deg, #3B2216 0%, #5E3622 100%);
+            color: #FFE59E;
+            padding: 14px 16px;
+            border-radius: 14px;
             display: flex;
-            flex-direction: column;
-            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 6px;
+            font-weight: 700;
+            font-size: 15px;
         }
+
+        /* 7. Zaman Kapsülü */
+        .capsule-options { display: flex; flex-direction: column; gap: 10px; }
         .capsule-opt {
             display: flex;
             align-items: flex-start;
@@ -470,10 +426,8 @@
             border-radius: 12px;
             cursor: pointer;
         }
-        .capsule-opt input {
-            margin-top: 4px;
-            accent-color: var(--brown-primary);
-        }
+        .capsule-opt input { margin-top: 4px; accent-color: var(--brown-primary); }
+
         .submit-btn {
             width: 100%;
             padding: 19px;
@@ -486,29 +440,90 @@
             cursor: pointer;
             box-shadow: 0 8px 25px rgba(212, 175, 55, 0.45);
             margin-top: 6px;
-            transition: transform 0.15s ease;
         }
-        .submit-btn:active {
-            transform: scale(0.99);
-        }
-        .submit-btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
         .toast-msg {
             display: none;
             background: #1B4D2B;
             border: 1.5px solid #4ADE80;
             color: #ECFDF5;
-            padding: 15px;
+            padding: 16px;
             border-radius: 14px;
             text-align: center;
             font-weight: 700;
             margin-bottom: 18px;
+            line-height: 1.5;
         }
-        .memory-feed {
-            margin-top: 32px;
+
+        /* Liderlik Tablosu (Puan Sıralaması) */
+        .leaderboard-box {
+            margin-top: 28px;
+            background: linear-gradient(180deg, rgba(255, 249, 240, 0.96) 0%, rgba(245, 230, 210, 0.95) 100%);
+            border: 2px solid #D4AF37;
+            border-radius: 20px;
+            padding: 20px 18px;
+            box-shadow: 0 12px 30px rgba(15, 20, 40, 0.4);
         }
+        .lb-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 29px;
+            font-weight: 700;
+            color: var(--brown-dark);
+            text-align: center;
+            margin: 0 0 4px 0;
+        }
+        .lb-sub {
+            text-align: center;
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin: 0 0 14px 0;
+            font-weight: 600;
+        }
+        .lb-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #FFFFFF;
+            border: 1px solid var(--border-rich);
+            border-radius: 12px;
+            padding: 11px 14px;
+            margin-bottom: 8px;
+        }
+        .lb-row.top-1 {
+            background: linear-gradient(90deg, #FFF7DB 0%, #FFFFFF 100%);
+            border: 1.5px solid #D4AF37;
+        }
+        .lb-rank {
+            font-weight: 800;
+            font-size: 16px;
+            min-width: 34px;
+            color: var(--brown-primary);
+        }
+        .lb-name {
+            flex: 1;
+            font-weight: 700;
+            color: var(--brown-dark);
+            font-size: 15px;
+        }
+        .lb-badge {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: block;
+            font-weight: 500;
+        }
+        .lb-score {
+            background: var(--brown-primary);
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+        .lb-row.top-1 .lb-score { background: #B8860B; }
+
+        .memory-feed { margin-top: 30px; }
         .memory-feed-title {
             font-family: 'Cormorant Garamond', Georgia, serif;
             font-style: italic;
@@ -530,12 +545,10 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 6px;
         }
-        .memory-name {
-            font-weight: 700;
-            color: var(--brown-dark);
-            font-size: 16.5px;
-        }
+        .memory-name { font-weight: 700; color: var(--brown-dark); font-size: 16.5px; }
         .capsule-tag {
             font-size: 12px;
             background: #FFFFFF;
@@ -561,7 +574,6 @@
 
 <div class="fireflies"></div>
 
-<!-- Üst Tül Perde, Sarmaşık ve Parlayan Fener / Peri Işıkları -->
 <div class="fairy-lights-canopy">
     <svg viewBox="0 0 960 130" preserveAspectRatio="none">
         <defs>
@@ -576,10 +588,8 @@
                 <stop offset="100%" stop-color="#FFF8EE" stop-opacity="0.32"/>
             </linearGradient>
         </defs>
-        <!-- Romantik Tül Kumaş Kıvrımları -->
         <path d="M0,0 Q240,85 480,18 Q720,85 960,0 L960,0 L0,0 Z" fill="url(#drapeGrad)"/>
         <path d="M0,0 Q240,65 480,12 Q720,65 960,0" fill="none" stroke="rgba(255, 232, 185, 0.45)" stroke-width="1.5"/>
-        <!-- Parlayan Fenerler ve Peri Işıkları -->
         <circle cx="110" cy="48" r="26" fill="url(#lanternGlow)" class="bulb"/>
         <ellipse cx="110" cy="48" rx="6" ry="9" fill="#FFF7D6"/>
         <circle cx="240" cy="62" r="14" fill="url(#lanternGlow)" class="bulb"/>
@@ -597,7 +607,6 @@
     </svg>
 </div>
 
-<!-- Alt Kısım Kır Bahçesi Çiçekleri ve Yeşillik Silüeti -->
 <div class="garden-footer-decor">
     <svg viewBox="0 0 1200 90" preserveAspectRatio="none" style="width:100%; height:100%;">
         <path d="M0,90 L0,45 Q80,15 160,50 Q250,20 340,55 Q450,25 560,60 Q680,20 790,55 Q900,18 1020,50 Q1110,20 1200,45 L1200,90 Z" fill="#1D2E26"/>
@@ -632,15 +641,13 @@
             <a href="#sec-photo" class="nav-pill">📸 Fotoğraf</a>
             <a href="#sec-audio" class="nav-pill">🎤 Sesini bırak</a>
             <a href="#sec-music" class="nav-pill">🎵 Müzik seç</a>
-            <a href="#sec-poll" class="nav-pill">✨ Anket</a>
-            <a href="#sec-extra" class="nav-pill">💌 Ek sorular</a>
+            <a href="#sec-quiz" class="nav-pill">🏆 Sorular &amp; Puan</a>
             <a href="#sec-capsule" class="nav-pill">⏳ Zaman kapsülü</a>
+            <a href="#sec-leaderboard" class="nav-pill">🥇 Sıralama</a>
         </div>
     </header>
 
-    <div id="toastBox" class="toast-msg">
-        ✅ Teşekkürler! Bu an, bizim için çok kıymetli ♡
-    </div>
+    <div id="toastBox" class="toast-msg"></div>
 
     <div class="grid-2col">
         <!-- 1. Tanışma -->
@@ -702,56 +709,64 @@
         <div id="charCount" class="char-counter">0 / 500</div>
     </div>
 
-    <!-- 6. Mini Düğün Anketi -->
-    <div class="card alt-tone" id="sec-poll">
-        <h2 class="section-title"><span class="step-badge">6</span> Mini düğün anketi 😄</h2>
-        <p class="section-desc">Her soruda bir cevap seçebilirsin.</p>
+    <!-- 6. Test + Boşluk Doldurma Soruları -->
+    <div class="card alt-tone" id="sec-quiz">
+        <h2 class="section-title"><span class="step-badge">6</span> Düğün Soruları &amp; Puan Yarışı 🏆</h2>
+        <p class="section-desc">Test sorularını seç, boşluk doldurma sorularına isim/cevap yaz ve <strong>100 tam puanı</strong> kap!</p>
 
-        <div class="poll-group" data-q="Kim daha romantik?">
-            <div class="poll-question">Kim daha romantik?</div>
-            <div class="poll-options">
-                <div class="poll-opt" onclick="selectPoll(this)">👰 Gelin</div>
-                <div class="poll-opt" onclick="selectPoll(this)">🤵 Damat</div>
+        <!-- 1. Test Sorusu -->
+        <div class="quiz-item" data-type="choice">
+            <div class="quiz-q">
+                <span>1. İkisinden hangisi daha inatçıdır? 🐐</span>
+                <span class="pts-tag">+25 Puan</span>
+            </div>
+            <div class="quiz-opts">
+                <div class="quiz-opt" data-pts="25" onclick="pickQuiz(this)">👰 Berna</div>
+                <div class="quiz-opt" data-pts="25" onclick="pickQuiz(this)">🤵 Abdullah</div>
+                <div class="quiz-opt" data-pts="25" onclick="pickQuiz(this)">🤝 İkisi de keçi gibi</div>
             </div>
         </div>
 
-        <div class="poll-group" data-q="Dans pistini kim bırakmaz?">
-            <div class="poll-question">Dans pistini kim bırakmaz?</div>
-            <div class="poll-options">
-                <div class="poll-opt" onclick="selectPoll(this)">💃 Gelin</div>
-                <div class="poll-opt" onclick="selectPoll(this)">🕺 Damat</div>
-                <div class="poll-opt" onclick="selectPoll(this)">🎉 İkisi de</div>
+        <!-- 2. Test Sorusu -->
+        <div class="quiz-item" data-type="choice">
+            <div class="quiz-q">
+                <span>2. Evde kumanda hakimiyeti kimde olur? 📺</span>
+                <span class="pts-tag">+25 Puan</span>
+            </div>
+            <div class="quiz-opts">
+                <div class="quiz-opt" data-pts="25" onclick="pickQuiz(this)">👰 Kesinlikle Berna</div>
+                <div class="quiz-opt" data-pts="25" onclick="pickQuiz(this)">🤵 Tabii ki Abdullah</div>
+                <div class="quiz-opt" data-pts="25" onclick="pickQuiz(this)">⚖️ Ortak karar</div>
             </div>
         </div>
 
-        <div class="poll-group" data-q="İlk tatil rotası ne olsun?">
-            <div class="poll-question">İlk tatil rotası ne olsun?</div>
-            <div class="poll-options">
-                <div class="poll-opt" onclick="selectPoll(this)">🏝 Deniz</div>
-                <div class="poll-opt" onclick="selectPoll(this)">🏔 Doğa</div>
-                <div class="poll-opt" onclick="selectPoll(this)">🌆 Şehir</div>
+        <!-- 3. Boşluk Doldurma Sorusu -->
+        <div class="quiz-item" data-type="fill">
+            <div class="quiz-q">
+                <span>3. Halay başında mendili kapıp pisti kim yönetir? 💃🕺</span>
+                <span class="pts-tag">+25 Puan</span>
             </div>
+            <input type="text" class="quiz-fill-input" data-pts="25" oninput="calculateTotalScore()" placeholder="Cevabını veya aklındaki ismi buraya yaz...">
+        </div>
+
+        <!-- 4. Boşluk Doldurma Sorusu -->
+        <div class="quiz-item" data-type="fill">
+            <div class="quiz-q">
+                <span>4. Düğün salonunun parlayan yıldızı kimdi? (Damat ve Gelin hariç) ✨</span>
+                <span class="pts-tag">+25 Puan</span>
+            </div>
+            <input type="text" class="quiz-fill-input" data-pts="25" oninput="calculateTotalScore()" placeholder="Gecenin yıldızını buraya yaz...">
+        </div>
+
+        <div class="live-score-banner">
+            <span>🎯 Şu Anki Test Puanın:</span>
+            <span id="currentScoreDisplay">0 / 100 Puan</span>
         </div>
     </div>
 
-    <!-- 7. Ek Sorular -->
-    <div class="card" id="sec-extra">
-        <h2 class="section-title"><span class="step-badge">7</span> Ek sorular ✨</h2>
-        <p class="section-desc">İstediğin soruyu seçip cevapla; hepsini cevaplamak zorunda değilsin.</p>
-        <div class="extra-q-grid">
-            <div class="extra-chip" onclick="selectExtraQ(this, '💞 Gelin mi, damat mı daha inatçı?')">💞 Gelin mi, damat mı daha inatçı?</div>
-            <div class="extra-chip" onclick="selectExtraQ(this, '✈ İlk tatil rotaları neresi olsun?')">✈ İlk tatil rotaları neresi olsun?</div>
-            <div class="extra-chip" onclick="selectExtraQ(this, '🥂 En çok kim dans etti?')">🥂 En çok kim dans etti?</div>
-            <div class="extra-chip" onclick="selectExtraQ(this, '🍳 Evde yemekleri kim yapacak?')">🍳 Evde yemekleri kim yapacak?</div>
-            <div class="extra-chip" onclick="selectExtraQ(this, '😂 Bu çiftin en komik özelliği ne?')">😂 Bu çiftin en komik özelliği ne?</div>
-            <div class="extra-chip" onclick="selectExtraQ(this, '🎬 Hayatları film olsa adı ne olurdu?')">🎬 Hayatları film olsa adı ne olurdu?</div>
-        </div>
-        <input type="text" id="extraAnswer" placeholder="Cevabın / kendi sorun">
-    </div>
-
-    <!-- 8. Zaman Kapsülü -->
-    <div class="card alt-tone" id="sec-capsule">
-        <h2 class="section-title"><span class="step-badge">8</span> Zaman kapsülü ⏳</h2>
+    <!-- 7. Zaman Kapsülü -->
+    <div class="card" id="sec-capsule">
+        <h2 class="section-title"><span class="step-badge">7</span> Zaman kapsülü ⏳</h2>
         <p class="section-desc">Geleceğe küçük bir not bırak. Bu mesajı hangi zaman için yazıyorsun?</p>
         <div class="capsule-options">
             <label class="capsule-opt">
@@ -769,7 +784,14 @@
         </div>
     </div>
 
-    <button id="saveBtn" class="submit-btn" onclick="saveAllMemory()">♡ Anımızı kaydet</button>
+    <button id="saveBtn" class="submit-btn" onclick="saveAllMemory()">♡ Anımızı ve Puanımı Kaydet</button>
+
+    <!-- Canlı Puan Sıralaması (Liderlik Tablosu) -->
+    <div class="leaderboard-box" id="sec-leaderboard">
+        <h3 class="lb-title">🏆 Düğünün En İyileri (Puan Sıralaması)</h3>
+        <p class="lb-sub">Soruları cevaplayan misafirlerin canlı skor tablosu</p>
+        <div id="leaderboardList">Yükleniyor...</div>
+    </div>
 
     <div class="memory-feed">
         <h3 class="memory-feed-title">📖 Bırakılan Anılar</h3>
@@ -790,7 +812,6 @@
     let audioChunks = [];
     let isRecording = false;
     let addedSongs = [];
-    let selectedExtraQuestion = "";
 
     document.getElementById('photoInput').addEventListener('change', function(e) {
         const file = e.target.files[0];
@@ -877,33 +898,57 @@
         document.getElementById('charCount').textContent = len + " / 500";
     }
 
-    function selectPoll(el) {
-        const siblings = el.parentElement.querySelectorAll('.poll-opt');
-        siblings.forEach(s => s.classList.remove('selected'));
+    function pickQuiz(el) {
+        const parent = el.parentElement;
+        parent.querySelectorAll('.quiz-opt').forEach(opt => opt.classList.remove('selected'));
         el.classList.add('selected');
+        calculateTotalScore();
     }
 
-    function selectExtraQ(el, qText) {
-        document.querySelectorAll('.extra-chip').forEach(c => c.classList.remove('active'));
-        el.classList.add('active');
-        selectedExtraQuestion = qText;
-        document.getElementById('extraAnswer').placeholder = qText + " -> Cevabın...";
+    function calculateTotalScore() {
+        let total = 0;
+        document.querySelectorAll('.quiz-opt.selected').forEach(sel => {
+            total += parseInt(sel.getAttribute('data-pts') || '0', 10);
+        });
+        document.querySelectorAll('.quiz-fill-input').forEach(inp => {
+            if (inp.value.trim().length > 0) {
+                total += parseInt(inp.getAttribute('data-pts') || '0', 10);
+            }
+        });
+        document.getElementById('currentScoreDisplay').textContent = total + " / 100 Puan";
+        return total;
+    }
+
+    function getFunRankTitle(score) {
+        if (score >= 100) return "👑 Gecenin Efsanesi (100 Tam Puan!)";
+        if (score >= 75) return "🌟 Ailenin En Yakın Dostu";
+        if (score >= 50) return "🎉 Eğlenceli Düğün Konuğu";
+        if (score >= 25) return "🥂 Keyifli Davetli";
+        return "💌 Gecenin Misafiri";
     }
 
     async function saveAllMemory() {
         const name = document.getElementById('guestName').value.trim() || "İsimsiz Misafir";
         const note = document.getElementById('guestNote').value.trim();
-        const extraAns = document.getElementById('extraAnswer').value.trim();
         const capsule = document.querySelector('input[name="capsuleTime"]:checked').value;
 
-        const pollAnswers = [];
-        document.querySelectorAll('.poll-group').forEach(group => {
-            const sel = group.querySelector('.poll-opt.selected');
-            if (sel) pollAnswers.push(group.dataset.q + " " + sel.textContent);
+        const quizAnswers = [];
+        document.querySelectorAll('.quiz-item').forEach(item => {
+            const qTitle = item.querySelector('.quiz-q span').textContent;
+            const type = item.getAttribute('data-type');
+            if (type === 'choice') {
+                const sel = item.querySelector('.quiz-opt.selected');
+                if (sel) quizAnswers.push(qTitle + " → " + sel.textContent);
+            } else if (type === 'fill') {
+                const val = item.querySelector('.quiz-fill-input').value.trim();
+                if (val) quizAnswers.push(qTitle + " → " + val);
+            }
         });
 
-        if (!note && !imageBase64 && !audioBase64 && addedSongs.length === 0 && pollAnswers.length === 0 && !extraAns) {
-            alert("Lütfen kaydetmeden önce en az bir fotoğraf, not, ses veya anket cevabı ekleyin.");
+        const totalScore = calculateTotalScore();
+
+        if (!note && !imageBase64 && !audioBase64 && addedSongs.length === 0 && quizAnswers.length === 0) {
+            alert("Lütfen kaydetmeden önce en az bir fotoğraf, not, ses veya soru cevabı ekleyin.");
             return;
         }
 
@@ -917,8 +962,9 @@
             image: imageBase64,
             audio: audioBase64,
             songs: addedSongs,
-            polls: pollAnswers,
-            extra: extraAns ? (selectedExtraQuestion ? selectedExtraQuestion + ": " + extraAns : extraAns) : "",
+            polls: quizAnswers,
+            score: totalScore,
+            rankTitle: getFunRankTitle(totalScore),
             capsule: capsule,
             timestamp: Date.now()
         };
@@ -931,9 +977,11 @@
             });
             if (!res.ok) throw new Error("Kayıt hatası");
 
-            document.getElementById('toastBox').style.display = 'block';
+            const toast = document.getElementById('toastBox');
+            toast.innerHTML = `✅ Teşekkürler <strong>${name}</strong>! Bu an bizim için çok kıymetli ♡<br>🏆 Test Puanın: <strong>${totalScore} / 100 Puan</strong> (${getFunRankTitle(totalScore)})`;
+            toast.style.display = 'block';
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            setTimeout(() => { document.getElementById('toastBox').style.display = 'none'; }, 4500);
+            setTimeout(() => { toast.style.display = 'none'; }, 6000);
 
             document.getElementById('guestNote').value = "";
             updateCharCount();
@@ -944,35 +992,61 @@
             document.getElementById('fileNameLabel').textContent = "Dosya seçilmedi";
             document.getElementById('photoPreviewBox').style.display = 'none';
             document.getElementById('audioPlayerBox').style.display = 'none';
-            document.getElementById('extraAnswer').value = "";
+            document.querySelectorAll('.quiz-opt.selected').forEach(s => s.classList.remove('selected'));
+            document.querySelectorAll('.quiz-fill-input').forEach(i => i.value = "");
+            calculateTotalScore();
             await loadMemories();
         } catch (err) {
             alert("Bağlantı hatası oluştu, lütfen tekrar deneyin.");
         } finally {
             btn.disabled = false;
-            btn.textContent = "♡ Anımızı kaydet";
+            btn.textContent = "♡ Anımızı ve Puanımı Kaydet";
         }
     }
 
     async function loadMemories() {
         const container = document.getElementById('memoriesContainer');
+        const lbContainer = document.getElementById('leaderboardList');
         try {
             const res = await fetch(DB_URL);
             const data = await res.json();
             if (!data) {
                 container.innerHTML = "<p style='text-align:center; font-weight:600; color:#FFE59E;'>Henüz anı eklenmemiş. İlk anıyı sen bırak!</p>";
+                lbContainer.innerHTML = "<p style='text-align:center; font-size:14px; color:var(--text-muted);'>Henüz puan kaydedilmedi. İlk soruları sen cevapla ve 1. sıraya yerleş!</p>";
                 return;
             }
             const items = Object.values(data).reverse();
+
+            const scoredPlayers = items
+                .filter(i => typeof i.score === 'number' && i.score > 0)
+                .sort((a, b) => b.score - a.score);
+
+            if (scoredPlayers.length === 0) {
+                lbContainer.innerHTML = "<p style='text-align:center; font-size:14px; color:var(--text-muted);'>Henüz puan kaydedilmedi. İlk soruları sen cevapla!</p>";
+            } else {
+                lbContainer.innerHTML = scoredPlayers.map((p, idx) => {
+                    const medal = idx === 0 ? "🥇" : (idx === 1 ? "🥈" : (idx === 2 ? "🥉" : `#${idx + 1}`));
+                    return `
+                        <div class="lb-row ${idx === 0 ? 'top-1' : ''}">
+                            <span class="lb-rank">${medal}</span>
+                            <div class="lb-name">
+                                ${p.author || 'Misafir'}
+                                <span class="lb-badge">${p.rankTitle || getFunRankTitle(p.score)}</span>
+                            </div>
+                            <span class="lb-score">${p.score} Puan</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
             container.innerHTML = items.map(item => `
                 <div class="memory-card">
                     <div class="memory-header">
-                        <span class="memory-name">♡ ${item.author || 'Misafir'}</span>
+                        <span class="memory-name">♡ ${item.author || 'Misafir'} ${typeof item.score === 'number' && item.score > 0 ? `<span style="font-size:13px; color:var(--brown-primary);">• 🏆 ${item.score} Puan</span>` : ''}</span>
                         ${item.capsule ? `<span class="capsule-tag">⏳ ${item.capsule}</span>` : ''}
                     </div>
                     ${item.text ? `<p style="margin:6px 0 10px; line-height:1.5;">${item.text}</p>` : ''}
-                    ${item.extra ? `<p style="font-size:14px; color:var(--brown-primary); margin:6px 0; font-weight:600;">💬 ${item.extra}</p>` : ''}
-                    ${item.polls && item.polls.length ? `<div style="font-size:13.5px; color:var(--text-muted); margin:6px 0; font-weight:500;">✨ ${item.polls.join(' • ')}</div>` : ''}
+                    ${item.polls && item.polls.length ? `<div style="font-size:13.5px; color:var(--text-muted); margin:6px 0; font-weight:500; line-height:1.5;">✨ ${item.polls.join('<br>✨ ')}</div>` : ''}
                     ${item.songs && item.songs.length ? `<div style="font-size:13.5px; color:var(--brown-primary); margin:6px 0; font-weight:600;">🎵 ${item.songs.map(s => s.title).join(', ')}</div>` : ''}
                     ${item.audio ? `<audio controls src="${item.audio}" style="width:100%; margin-top:8px;"></audio>` : ''}
                     ${item.image ? `<img src="${item.image}" style="width:100%; border-radius:12px; margin-top:10px; border:1.5px solid var(--border-rich);">` : ''}
