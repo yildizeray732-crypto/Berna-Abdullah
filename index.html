@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berna & Abdullah | 3 Temmuz Düğün Hatıra Defteri</title>
+    <style>
+        :root {
+            --bg-color: #FAF6F0;
+            --card-bg: #FFFFFF;
+            --primary: #8C6D46;
+            --primary-dark: #6E5332;
+            --text-main: #2C251D;
+            --text-muted: #5C5042;
+            --border: #E2D6C5;
+            --record-red: #C93B3B;
+        }
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 560px;
+        }
+        header {
+            text-align: center;
+            padding: 16px 10px 22px;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 20px;
+        }
+        .slideshow-trigger {
+            background: #EFE7DC;
+            border: 2px solid var(--primary);
+            color: var(--primary-dark);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 14px;
+            display: inline-block;
+        }
+        .couple-names {
+            font-size: 29px;
+            color: var(--primary);
+            margin: 0 0 6px 0;
+            line-height: 1.25;
+        }
+        .venue-badge {
+            display: inline-block;
+            background-color: #EFE7DC;
+            color: var(--primary-dark);
+            font-size: 17px;
+            font-weight: bold;
+            padding: 6px 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        .subtitle {
+            font-size: 19px;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.45;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        label.step-label {
+            display: block;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 16px;
+            font-size: 19px;
+            border: 2px solid #C8B8A2;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            background-color: #FFFDFB;
+        }
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .big-action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 20px;
+            background-color: #EFE7DC;
+            border: 3px dashed var(--primary);
+            border-radius: 14px;
+            font-size: 21px;
+            font-weight: bold;
+            color: var(--primary-dark);
+            cursor: pointer;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .record-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 20px;
+            background-color: #FDF2F2;
+            border: 3px solid var(--record-red);
+            border-radius: 14px;
+            font-size: 21px;
+            font-weight: bold;
+            color: var(--record-red);
+            cursor: pointer;
+            margin-bottom: 16px;
+        }
+        .record-btn.recording {
+            background-color: var(--record-red);
+            color: white;
+            animation: pulse 1.2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        #fileInput { display: none; }
+        #previewContainer, #audioPreviewContainer {
+            display: none;
+            text-align: center;
+            margin-bottom: 20px;
+            background: #FAF6F0;
+            padding: 12px;
+            border-radius: 12px;
+        }
+        #previewImage {
+            max-width: 100%;
+            max-height: 280px;
+            border-radius: 10px;
+        }
+        audio {
+            width: 100%;
+            margin-top: 8px;
+        }
+        .quick-wishes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .wish-chip {
+            background-color: #F3ECE2;
+            border: 1px solid #C8B8A2;
+            color: var(--text-main);
+            padding: 10px 14px;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .wish-chip:active {
+            background-color: var(--primary);
+            color: white;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 22px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(140, 109, 70, 0.3);
+        }
+        .success-msg {
+            display: none;
+            background-color: #E6F4EA;
+            color: #1E4620;
+            border: 2px solid #A8DAB5;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .gallery-title {
+            font-size: 24px;
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+        .memory-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+        .memory-author {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .memory-text {
+            font-size: 19px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        .memory-img {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 8px;
+        }
+        #slideshowOverlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #1A1612;
+            color: #FAF6F0;
+            z-index: 9999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 32px;
+            text-align: center;
+        }
+        .slide-header-info {
+            position: absolute;
+            top: 24px;
+            left: 28px;
+            text-align: left;
+            color: #D4B483;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .close-slide-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        #slideImage {
+            max-height: 55vh;
+            max-width: 85vw;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: none;
+        }
+        #slideText {
+            font-size: 32px;
+            max-width: 800px;
+            line-height: 1.4;
+            margin-bottom: 16px;
+        }
+        #slideAuthor {
+            font-size: 24px;
+            color: #D4B483;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <button class="slideshow-trigger" onclick="startSlideshow()">📺 Riva Garden Salon Ekranı (Slayt)</button>
+        <h1 class="couple-names">💍 Berna Sekban Çelebi<br>&amp; Abdullah Çelebi</h1>
+        <div class="venue-badge">📅 3 Temmuz • 📍 Riva Garden</div>
+        <p class="subtitle">Düğünümüze hoş geldiniz! Bizimle çekildiğiniz fotoğrafları, sesli dualarınızı veya güzel dileklerinizi buradan bırakabilirsiniz.</p>
+    </header>
+
+    <div id="successBox" class="success-msg">
+        ✅ Hatıranız başarıyla eklendi! Berna &amp; Abdullah adına çok teşekkür ederiz.
+    </div>
+
+    <div class="card">
+        <label class="step-label" for="guestName">1. Adınız ve Soyadınız:</label>
+        <input type="text" id="guestName" placeholder="Örn: Ahmet Yılmaz (Amcanız)">
+
+        <label class="step-label">2. Fotoğraf Ekleyin (İsteğe Bağlı):</label>
+        <label for="fileInput" class="big-action-btn">
+            📸 Fotoğraf Çek veya Seç
+        </label>
+        <input type="file" id="fileInput" accept="image/*">
+
+        <div id="previewContainer">
+            <img id="previewImage" src="" alt="Seçilen Fotoğraf">
+        </div>
+
+        <label class="step-label">3. Sesli Mesaj Bırakın (İsteğe Bağlı):</label>
+        <button type="button" id="recordBtn" class="record-btn" onclick="toggleRecording()">
+            🎤 Ses Kaydını Başlat
+        </button>
+
+        <div id="audioPreviewContainer">
+            <strong>Kaydedilen Sesiniz:</strong>
+            <audio id="audioPreview" controls></audio>
+        </div>
+
+        <label class="step-label" for="guestNote">4. Yazılı Mesajınız / Dileğiniz:</label>
+        <div class="quick-wishes">
+            <button type="button" class="wish-chip" onclick="addWish('Berna & Abdullah, bir ömür boyu mutluluklar dilerim! ❤️')">❤️ Bir ömür boyu mutluluklar!</button>
+            <button type="button" class="wish-chip" onclick="addWish('Allah bir yastıkta kocatsın, yüzünüz hep gülsün. 🤲')">🤲 Allah bir yastıkta kocatsın</button>
+            <button type="button" class="wish-chip" onclick="addWish('Harika bir düğün, çok yakışmışsınız! ✨')">✨ Çok yakışmışsınız!</button>
+        </div>
+        <textarea id="guestNote" rows="3" placeholder="Güzel dileklerinizi buraya yazabilirsiniz..."></textarea>
+
+        <button class="submit-btn" onclick="saveMemory()">✨ Hatırayı Gönder</button>
+    </div>
+
+    <h2 class="gallery-title">📖 Bırakılan Anılar</h2>
+    <div id="memoriesList"></div>
+</div>
+
+<div id="slideshowOverlay">
+    <div class="slide-header-info">💍 Berna &amp; Abdullah • 3 Temmuz • Riva Garden</div>
+    <button class="close-slide-btn" onclick="stopSlideshow()">✖ Slaytı Kapat</button>
+    <img id="slideImage" src="" alt="Slayt Fotoğrafı">
+    <div id="slideText"></div>
+    <div id="slideAuthor"></div>
+</div>
+
+<script>
+    let currentImageBase64 = "";
+    let currentAudioUrl = "";
+    let mediaRecorder;
+    let audioChunks = [];
+    let isRecording = false;
+    let slideInterval;
+
+    const memoriesData = [
+        {
+            author: "Berna Sekban Çelebi & Abdullah Çelebi",
+            text: "3 Temmuz'da Riva Garden'da gerçekleştirdiğimiz bu en mutlu günümüzde yanımızda olduğunuz için hepinize sonsuz teşekkürler!",
+            image: "",
+            audio: ""
+        }
+    ];
+
+    function addWish(text) {
+        const noteBox = document.getElementById('guestNote');
+        noteBox.value = noteBox.value ? noteBox.value + " " + text : text;
+    }
+
+    document.getElementById('fileInput').addEventListener('change', function(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentImageBase64 = e.target.result;
+                document.getElementById('previewImage').src = currentImageBase64;
+                document.getElementById('previewContainer').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    async function toggleRecording() {
+        const btn = document.getElementById('recordBtn');
+        if (!isRecording) {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+                mediaRecorder.ondataavailable = function(event) {
+                    audioChunks.push(event.data);
+                };
+                mediaRecorder.onstop = function() {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                    currentAudioUrl = URL.createObjectURL(audioBlob);
+                    document.getElementById('audioPreview').src = currentAudioUrl;
+                    document.getElementById('audioPreviewContainer').style.display = 'block';
+                };
+                mediaRecorder.start();
+                isRecording = true;
+                btn.classList.add('recording');
+                btn.innerHTML = "⏹️ Kaydı Bitirmek İçin Dokunun...";
+            } catch (err) {
+                alert("Mikrofon izni verilmedi veya tarayıcı desteklemiyor.");
+            }
+        } else {
+            mediaRecorder.stop();
+            isRecording = false;
+            btn.classList.remove('recording');
+            btn.innerHTML = "🎤 Yeniden Ses Kaydet";
+        }
+    }
+
+    function saveMemory() {
+        const name = document.getElementById('guestName').value.trim();
+        const note = document.getElementById('guestNote').value.trim();
+
+        if (!name && !note && !currentImageBase64 && !currentAudioUrl) {
+            alert("Lütfen en azından bir fotoğraf, ses kaydı veya kısa bir not ekleyin.");
+            return;
+        }
+
+        const newMemory = {
+            author: name || "İsimsiz Misafir",
+            text: note,
+            image: currentImageBase64,
+            audio: currentAudioUrl
+        };
+
+        memoriesData.unshift(newMemory);
+        renderMemories();
+
+        document.getElementById('guestName').value = "";
+        document.getElementById('guestNote').value = "";
+        document.getElementById('fileInput').value = "";
+        document.getElementById('previewContainer').style.display = 'none';
+        document.getElementById('audioPreviewContainer').style.display = 'none';
+        document.getElementById('recordBtn').innerHTML = "🎤 Ses Kaydını Başlat";
+        currentImageBase64 = "";
+        currentAudioUrl = "";
+
+        const successBox = document.getElementById('successBox');
+        successBox.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(function() { successBox.style.display = 'none'; }, 4000);
+    }
+
+    function renderMemories() {
+        const list = document.getElementById('memoriesList');
+        list.innerHTML = "";
+
+        memoriesData.forEach(function(item) {
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'memory-item';
+
+            const authorDiv = document.createElement('div');
+            authorDiv.className = 'memory-author';
+            authorDiv.textContent = item.author;
+            itemDiv.appendChild(authorDiv);
+
+            if (item.text) {
+                const textDiv = document.createElement('div');
+                textDiv.className = 'memory-text';
+                textDiv.textContent = item.text;
+                itemDiv.appendChild(textDiv);
+            }
+            if (item.audio) {
+                const audioEl = document.createElement('audio');
+                audioEl.controls = true;
+                audioEl.src = item.audio;
+                itemDiv.appendChild(audioEl);
+            }
+            if (item.image) {
+                const imgEl = document.createElement('img');
+                imgEl.className = 'memory-img';
+                imgEl.src = item.image;
+                imgEl.alt = 'Düğün Anısı';
+                itemDiv.appendChild(imgEl);
+            }
+
+            list.appendChild(itemDiv);
+        });
+    }
+
+    function startSlideshow() {
+        const overlay = document.getElementById('slideshowOverlay');
+        overlay.style.display = 'flex';
+        let index = 0;
+
+        function showSlide() {
+            const current = memoriesData[index];
+            const imgEl = document.getElementById('slideImage');
+            const textEl = document.getElementById('slideText');
+            const authorEl = document.getElementById('slideAuthor');
+
+            if (current.image) {
+                imgEl.src = current.image;
+                imgEl.style.display = 'block';
+            } else {
+                imgEl.style.display = 'none';
+            }
+
+            textEl.textContent = current.text || (current.audio ? "🎤 Sesli bir hatıra bıraktı!" : "");
+            authorEl.textContent = "— " + current.author;
+
+            index = (index + 1) % memoriesData.length;
+        }
+
+        showSlide();
+        slideInterval = setInterval(showSlide, 5000);
+    }
+
+    function stopSlideshow() {
+        document.getElementById('slideshowOverlay').style.display = 'none';
+        clearInterval(slideInterval);
+    }
+
+    renderMemories();
+</script>
+
+</body>
+</html>
