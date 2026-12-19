@@ -192,6 +192,10 @@
             cursor: pointer;
             box-shadow: 0 4px 10px rgba(140, 109, 70, 0.3);
         }
+        .submit-btn:disabled {
+            background-color: #A89882;
+            cursor: not-allowed;
+        }
         .success-msg {
             display: none;
             background-color: #E6F4EA;
@@ -334,11 +338,11 @@
         </div>
         <textarea id="guestNote" rows="3" placeholder="Güzel dileklerinizi buraya yazabilirsiniz..."></textarea>
 
-        <button class="submit-btn" onclick="saveMemory()">✨ Hatırayı Gönder</button>
+        <button type="button" id="submitBtn" class="submit-btn" onclick="saveMemory()">✨ Hatırayı Gönder</button>
     </div>
 
     <h2 class="gallery-title">📖 Bırakılan Anılar</h2>
-    <div id="memoriesList"></div>
+    <div id="memoriesList">Yükleniyor...</div>
 </div>
 
 <div id="slideshowOverlay">
@@ -350,21 +354,23 @@
 </div>
 
 <script>
+    const DB_URL = "https://berna-abdullah-dugun-default-rtdb.firebaseio.com/memories.json";
+
     let currentImageBase64 = "";
-    let currentAudioUrl = "";
+    let currentAudioBase64 = "";
     let mediaRecorder;
     let audioChunks = [];
     let isRecording = false;
     let slideInterval;
 
-    const memoriesData = [
-        {
-            author: "Berna Sekban Çelebi & Abdullah Çelebi",
-            text: "3 Temmuz'da Riva Garden'da gerçekleştirdiğimiz bu en mutlu günümüzde yanımızda olduğunuz için hepinize sonsuz teşekkürler!",
-            image: "",
-            audio: ""
-        }
-    ];
+    const defaultMemory = {
+        author: "Berna Sekban Çelebi & Abdullah Çelebi",
+        text: "3 Temmuz'da Riva Garden'da gerçekleştirdiğimiz bu en mutlu günümüzde yanımızda olduğunuz için hepinize sonsuz teşekkürler!",
+        image: "",
+        audio: ""
+    };
+
+    let memoriesData = [defaultMemory];
 
     function addWish(text) {
         const noteBox = document.getElementById('guestNote');
@@ -373,15 +379,33 @@
 
     document.getElementById('fileInput').addEventListener('change', function(event) {
         const file = event.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                currentImageBase64 = e.target.result;
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const MAX_WIDTH = 900;
+                let width = img.width;
+                let height = img.height;
+
+                if (width > MAX_WIDTH) {
+                    height *= MAX_WIDTH / width;
+                    width = MAX_WIDTH;
+                }
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, width, height);
+
+                currentImageBase64 = canvas.toDataURL('image/jpeg', 0.72);
                 document.getElementById('previewImage').src = currentImageBase64;
                 document.getElementById('previewContainer').style.display = 'block';
             };
-            reader.readAsDataURL(file);
-        }
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
     });
 
     async function toggleRecording() {
@@ -396,9 +420,14 @@
                 };
                 mediaRecorder.onstop = function() {
                     const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
-                    currentAudioUrl = URL.createObjectURL(audioBlob);
-                    document.getElementById('audioPreview').src = currentAudioUrl;
-                    document.getElementById('audioPreviewContainer').style.display = 'block';
+                    const reader = new FileReader();
+                    reader.onloadend = function() {
+                        currentAudioBase64 = reader.result;
+                        document.getElementById('audioPreview').src = currentAudioBase64;
+                        document.getElementById('audioPreviewContainer').style.display = 'block';
+                    };
+                    reader.readAsDataURL(audioBlob);
+                    stream.getTracks().forEach(track => track.stop());
                 };
                 mediaRecorder.start();
                 isRecording = true;
@@ -415,38 +444,77 @@
         }
     }
 
-    function saveMemory() {
+    async function loadMemories() {
+        try {
+            const response = await fetch(DB_URL);
+            const data = await response.json();
+            const fetchedList = [];
+            if (data) {
+                Object.keys(data).forEach(key => {
+                    fetchedList.unshift(data[key]);
+                });
+            }
+            memoriesData = fetchedList.concat([defaultMemory]);
+            renderMemories();
+        } catch (error) {
+            console.error("Veri çekme hatası:", error);
+            renderMemories();
+        }
+    }
+
+    async function saveMemory() {
         const name = document.getElementById('guestName').value.trim();
         const note = document.getElementById('guestNote').value.trim();
 
-        if (!name && !note && !currentImageBase64 && !currentAudioUrl) {
+        if (!name && !note && !currentImageBase64 && !currentAudioBase64) {
             alert("Lütfen en azından bir fotoğraf, ses kaydı veya kısa bir not ekleyin.");
             return;
         }
+
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = "⏳ Gönderiliyor, lütfen bekleyin...";
 
         const newMemory = {
             author: name || "İsimsiz Misafir",
             text: note,
             image: currentImageBase64,
-            audio: currentAudioUrl
+            audio: currentAudioBase64,
+            timestamp: Date.now()
         };
 
-        memoriesData.unshift(newMemory);
-        renderMemories();
+        try {
+            const response = await fetch(DB_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(newMemory)
+            });
 
-        document.getElementById('guestName').value = "";
-        document.getElementById('guestNote').value = "";
-        document.getElementById('fileInput').value = "";
-        document.getElementById('previewContainer').style.display = 'none';
-        document.getElementById('audioPreviewContainer').style.display = 'none';
-        document.getElementById('recordBtn').innerHTML = "🎤 Ses Kaydını Başlat";
-        currentImageBase64 = "";
-        currentAudioUrl = "";
+            if (!response.ok) {
+                throw new Error("Sunucu hatası");
+            }
 
-        const successBox = document.getElementById('successBox');
-        successBox.style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        setTimeout(function() { successBox.style.display = 'none'; }, 4000);
+            await loadMemories();
+
+            document.getElementById('guestName').value = "";
+            document.getElementById('guestNote').value = "";
+            document.getElementById('fileInput').value = "";
+            document.getElementById('previewContainer').style.display = 'none';
+            document.getElementById('audioPreviewContainer').style.display = 'none';
+            document.getElementById('recordBtn').innerHTML = "🎤 Ses Kaydını Başlat";
+            currentImageBase64 = "";
+            currentAudioBase64 = "";
+
+            const successBox = document.getElementById('successBox');
+            successBox.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(function() { successBox.style.display = 'none'; }, 4000);
+        } catch (err) {
+            alert("Gönderim sırasında bir hata oluştu. Lütfen internet bağlantınızı kontrol edip tekrar deneyin.");
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "✨ Hatırayı Gönder";
+        }
     }
 
     function renderMemories() {
@@ -519,7 +587,8 @@
         clearInterval(slideInterval);
     }
 
-    renderMemories();
+    loadMemories();
+    setInterval(loadMemories, 15000);
 </script>
 
 </body>
